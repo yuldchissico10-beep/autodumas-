@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import logo from "@/assets/auto-dumas-logo.jpeg.asset.json";
+
+const logo = "/images/equipa-nova.jpeg";
 
 export const Route = createFileRoute("/_authenticated/ficha")({
   head: () => ({ meta: [{ title: "Ficha Digital de Manutenção — Auto Dumas" }, { name: "robots", content: "noindex" }] }),
@@ -51,7 +52,7 @@ function FichaPage() {
     <div className="admin-theme min-h-screen bg-muted px-4 py-6 font-sans text-foreground">
       <div className="mx-auto max-w-lg">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <img src={logo.url} alt="Auto Dumas" className="h-12 rounded-lg" />
+          <img src={logo} alt="Auto Dumas" className="h-12 rounded-lg" />
           <Link to="/admin/fichas" className="text-sm font-medium text-primary">Ver fichas</Link>
         </div>
         <form onSubmit={submit} className="grid gap-4 rounded-2xl bg-card p-6 shadow">

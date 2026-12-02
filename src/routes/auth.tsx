@@ -2,7 +2,8 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/auto-dumas-logo.jpeg.asset.json";
+
+const logo = "/images/equipa-nova.jpeg";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [
@@ -45,7 +46,7 @@ function AuthPage() {
   return (
     <div className="admin-theme flex min-h-screen items-center justify-center bg-muted px-4 font-sans">
       <div className="w-full max-w-sm rounded-lg bg-card p-8 shadow-lg">
-        <img src={logo.url} alt="Auto Dumas" className="mx-auto h-16 rounded-lg" />
+        <img src={logo} alt="Auto Dumas" className="mx-auto h-16 rounded-lg" />
         <h1 className="mt-6 text-center text-2xl font-semibold">Entrar no painel</h1>
         <form onSubmit={submit} className="mt-6 grid gap-4">
           <label className="grid gap-1 text-sm font-medium">E-mail<input name="email" type="email" autoComplete="username" required className={field} /></label>

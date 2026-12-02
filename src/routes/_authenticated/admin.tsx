@@ -3,7 +3,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { LayoutDashboard, Inbox, CalendarDays, Wrench, Users, MessageSquare, BarChart3, Settings, LogOut, ClipboardList, Menu, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import logo from "@/assets/auto-dumas-logo.jpeg.asset.json";
+
+const logo = "/images/equipa-nova.jpeg";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({ meta: [{ title: "Painel — Auto Dumas" }, { name: "robots", content: "noindex" }] }),
@@ -62,7 +63,7 @@ function AdminLayout() {
   return (
     <div className="admin-theme min-h-screen bg-background font-sans text-foreground">
       <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col bg-sidebar p-4 lg:flex">
-        <img src={logo.url} alt="Auto Dumas" className="mb-6 h-14 w-auto self-start rounded-lg" />
+        <img src={logo} alt="Auto Dumas" className="mb-6 h-14 w-auto self-start rounded-lg" />
         {nav}
         <button onClick={signOut} className="mt-auto flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-sidebar-foreground/80 hover:bg-sidebar-accent"><LogOut className="h-4 w-4" /> Terminar sessão</button>
       </aside>
