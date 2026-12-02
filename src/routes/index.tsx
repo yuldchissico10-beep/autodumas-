@@ -3,17 +3,16 @@ import { useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-// Images served from public directory
-const logo = "/images/equipa-nova.jpeg"; // Using available image as logo
-const exterior = "/images/servicos.jpeg";
-const interior1 = "/images/servicos.jpeg";
-const interior2 = "/images/servicos.jpeg";
-const equipa = "/images/equipa-nova.jpeg";
-const pintura = "/images/servicos.jpeg";
-const reboque1 = "/images/servicos.jpeg";
-const reboque2 = "/images/servicos.jpeg";
-const reboque3 = "/images/servicos.jpeg";
-const trabalho = "/images/servicos.jpeg";
+import logo from "@/assets/auto-dumas-logo.jpeg.asset.json";
+import exterior from "@/assets/oficina-exterior.jpeg.asset.json";
+import interior1 from "@/assets/oficina-interior-1.jpeg.asset.json";
+import interior2 from "@/assets/oficina-interior-2.jpeg.asset.json";
+import equipa from "@/assets/equipa-nova.jpeg.asset.json";
+import pintura from "@/assets/servicos.jpeg.asset.json";
+import reboque1 from "@/assets/reboque-1.jpeg.asset.json";
+import reboque2 from "@/assets/reboque-2.jpeg.asset.json";
+import reboque3 from "@/assets/reboque-3.jpeg.asset.json";
+import trabalho from "@/assets/trabalho-pickup.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -135,8 +134,8 @@ const servicos = [
   { t: "Eletricidade auto", d: "Sistemas elétricos, iluminação e baterias." },
 ];
 
-function Img({ a, alt, className = "" }: { a: string; alt: string; className?: string }) {
-  return <img src={a} alt={alt} loading="lazy" className={`h-full w-full object-cover ${className}`} />;
+function Img({ a, alt, className = "" }: { a: { url: string }; alt: string; className?: string }) {
+  return <img src={a.url} alt={alt} loading="lazy" className={`h-full w-full object-cover ${className}`} />;
 }
 
 function Title({ k, t }: { k: string; t: string }) {
@@ -156,7 +155,7 @@ function Index() {
     <div className="font-sans">
       <header className="sticky top-0 z-30 bg-ink text-ink-foreground">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2">
-          <a href="#topo"><img src={logo} alt="Auto Dumas, SU, LDA" className="h-12 w-auto md:h-14" /></a>
+          <a href="#topo"><img src={logo.url} alt="Auto Dumas, SU, LDA" className="h-12 w-auto md:h-14" /></a>
           <nav className="hidden gap-6 font-display text-sm font-semibold uppercase tracking-wider lg:flex">
             {nav.map(([l, h]) => <a key={h} href={h} className="hover:text-secondary">{l}</a>)}
           </nav>
@@ -174,7 +173,7 @@ function Index() {
       </header>
 
       <section id="topo" className="relative bg-ink text-ink-foreground">
-        <div className="absolute inset-0"><img src={exterior} alt="Fachada da oficina Auto Dumas" className="h-full w-full object-cover opacity-40" /></div>
+        <div className="absolute inset-0"><img src={exterior.url} alt="Fachada da oficina Auto Dumas" className="h-full w-full object-cover opacity-40" /></div>
         <div className="relative mx-auto max-w-6xl px-4 py-28 md:py-40">
           <p className="font-display font-bold uppercase tracking-[0.3em] text-secondary">Auto Dumas, SU, LDA</p>
           <h1 className="mt-4 max-w-3xl font-display text-5xl font-extrabold uppercase leading-none md:text-7xl">A sua viatura em boas mãos</h1>
@@ -281,7 +280,7 @@ function Index() {
 
       <footer id="contacto" className="bg-ink text-ink-foreground">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:grid-cols-4">
-          <img src={logo} alt="Auto Dumas, SU, LDA" className="h-24 w-auto" />
+          <img src={logo.url} alt="Auto Dumas, SU, LDA" className="h-24 w-auto" />
           <div>
             <h3 className="font-display text-xl font-bold uppercase text-secondary">Contacto</h3>
             <a href={PHONE_HREF} className="mt-2 block text-lg">Tel: {PHONE}</a>
