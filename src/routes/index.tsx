@@ -60,9 +60,23 @@ function MensagemForm() {
     e.preventDefault();
     const form = e.currentTarget;
     const f = new FormData(form);
-    const { error } = await supabase.from("requests").insert({ kind: "mensagem", name: String(f.get("nome")), phone: String(f.get("telefone")), notes: String(f.get("mensagem")) });
-    if (error) { toast.error("Não foi possível enviar. Tente pelo WhatsApp."); return; }
-    form.reset(); setOk(true);
+    const nome = String(f.get("nome"));
+    const telefone = String(f.get("telefone"));
+    const mensagem = String(f.get("mensagem"));
+    
+    const msg = `Olá Auto Dumas!\n\nNome: ${nome}\nTelefone: ${telefone}\n\nMensagem:\n${mensagem}`;
+    window.open(waLink(msg), "_blank", "noopener");
+    
+    form.reset();
+    setOk(true);
+    
+    // Registar no banco de dados em background
+    void supabase.from("requests").insert({ 
+      kind: "mensagem", 
+      name: nome, 
+      phone: telefone, 
+      notes: mensagem 
+    });
   };
   const field = "w-full rounded-sm border border-ink-foreground/20 bg-transparent px-3 py-2 text-sm";
   return (
@@ -71,8 +85,10 @@ function MensagemForm() {
       <input required name="nome" aria-label="O seu nome" placeholder="Nome" className={field} />
       <input required name="telefone" aria-label="O seu telefone" placeholder="Telefone" className={field} />
       <textarea required name="mensagem" aria-label="Mensagem" placeholder="Mensagem" rows={3} className={field} />
-      <button className="rounded-sm bg-primary px-4 py-2 font-display font-bold uppercase text-primary-foreground">Enviar</button>
-      {ok && <p className="text-sm opacity-80">Mensagem enviada. Obrigado!</p>}
+      <button className="inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-4 py-2 font-display font-bold uppercase text-primary-foreground">
+        <WaIcon /> Enviar
+      </button>
+      {ok && <p className="text-sm opacity-80">O WhatsApp foi aberto. Envie a mensagem!</p>}
     </form>
   );
 }
