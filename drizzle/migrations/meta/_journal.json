@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796211125191,
+      "tag": "0000_admin_system",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796211143922,
+      "tag": "0001_service_photos_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796211464744,
+      "tag": "0002_fix_services_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796213994864,
+      "tag": "0003_create_maintenance_records",
+      "breakpoints": true
+    }
+  ]
+}

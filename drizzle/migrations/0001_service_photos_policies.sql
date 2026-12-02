@@ -1,0 +1,4 @@
+create policy "Anyone views service photos" on storage.objects for select to anon, authenticated using (bucket_id = 'service-photos');
+create policy "Admins upload service photos" on storage.objects for insert to authenticated with check (bucket_id = 'service-photos' and (select public.has_role((select auth.uid()), 'admin')));
+create policy "Admins update service photos" on storage.objects for update to authenticated using (bucket_id = 'service-photos' and (select public.has_role((select auth.uid()), 'admin')));
+create policy "Admins delete service photos" on storage.objects for delete to authenticated using (bucket_id = 'service-photos' and (select public.has_role((select auth.uid()), 'admin')));
