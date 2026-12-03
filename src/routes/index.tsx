@@ -23,6 +23,7 @@ export const Route = createFileRoute("/")({
       { name: "author", content: "Auto Dumas, SU, LDA" },
       { name: "robots", content: "index, follow" },
       { name: "googlebot", content: "index, follow" },
+      { name: "google-site-verification", content: "google84b64b3b7db848ad" },
       { name: "language", content: "pt-PT" },
       { name: "geo.region", content: "MZ-MPM" },
       { name: "geo.placename", content: "Maputo" },
