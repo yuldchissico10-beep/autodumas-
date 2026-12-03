@@ -17,12 +17,34 @@ import trabalho from "@/assets/trabalho-pickup.jpeg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Auto Dumas, SU, LDA — Oficina, Pintura e Reboque" },
-      { name: "description", content: "Oficina auto com instalações próprias: mecânica, pintura, diagnóstico, eletricidade e serviço de reboque." },
-      { property: "og:title", content: "Auto Dumas, SU, LDA — Oficina, Pintura e Reboque" },
-      { property: "og:description", content: "Oficina auto com instalações próprias: mecânica, pintura, diagnóstico, eletricidade e serviço de reboque." },
+      { title: "Auto Dumas Moçambique — Oficina Mecânica, Pintura e Reboque 24h | Maputo" },
+      { name: "description", content: "Oficina Auto Dumas em Maputo, Moçambique. Serviços de mecânica geral, bate-chapa, pintura profissional, diagnóstico, eletricidade auto e reboque 24h. Instalações próprias e equipa experiente. Ligue: 86 70 70 812" },
+      { name: "keywords", content: "oficina mecânica maputo, auto dumas, reboque moçambique, pintura auto maputo, mecânica geral, bate-chapa maputo, diagnóstico auto, eletricidade automóvel, oficina 24 horas, serviço reboque maputo, reparação automóvel moçambique" },
+      { name: "author", content: "Auto Dumas, SU, LDA" },
+      { name: "robots", content: "index, follow" },
+      { name: "googlebot", content: "index, follow" },
+      { name: "language", content: "pt-PT" },
+      { name: "geo.region", content: "MZ-MPM" },
+      { name: "geo.placename", content: "Maputo" },
+      { name: "geo.position", content: "-25.969559;32.573380" },
+      { name: "ICBM", content: "-25.969559, 32.573380" },
+      
+      // Open Graph
+      { property: "og:title", content: "Auto Dumas Moçambique — Oficina Mecânica, Pintura e Reboque 24h" },
+      { property: "og:description", content: "Oficina auto em Maputo com instalações próprias: mecânica, pintura, diagnóstico, eletricidade e reboque 24h. Ligue: 86 70 70 812" },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://autodumas.vercel.app" },
+      { property: "og:locale", content: "pt_PT" },
+      { property: "og:site_name", content: "Auto Dumas, SU, LDA" },
+      { property: "og:image", content: "https://autodumas.vercel.app/oficina-exterior.jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      
+      // Twitter Card
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Auto Dumas Moçambique — Oficina Mecânica, Pintura e Reboque" },
+      { name: "twitter:description", content: "Oficina auto em Maputo: mecânica, pintura, diagnóstico e reboque 24h. Tel: 86 70 70 812" },
+      { name: "twitter:image", content: "https://autodumas.vercel.app/oficina-exterior.jpeg" },
     ],
   }),
   component: Index,
@@ -167,8 +189,100 @@ function Title({ k, t }: { k: string; t: string }) {
 function Index() {
   const services = usePublicServices();
   const [open, setOpen] = useState(false);
+  
+  // JSON-LD Structured Data for SEO
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "AutomotiveBusiness",
+    "name": "Auto Dumas, SU, LDA",
+    "image": "https://autodumas.vercel.app/oficina-exterior.jpeg",
+    "description": "Oficina auto em Maputo com instalações próprias: mecânica geral, bate-chapa, pintura, diagnóstico, eletricidade e reboque 24h.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Maputo",
+      "addressCountry": "MZ"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": -25.969559,
+      "longitude": 32.573380
+    },
+    "telephone": "+258867070812",
+    "email": "autodumas1@gmail.com",
+    "url": "https://autodumas.vercel.app",
+    "priceRange": "$$",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "17:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "08:00",
+        "closes": "13:00"
+      }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Serviços Auto Dumas",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Mecânica Geral",
+            "description": "Motor, suspensão, travões e manutenção periódica"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Bate-chapa e Pintura",
+            "description": "Cabine de pintura própria e reparação de carroçaria"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Diagnóstico Auto",
+            "description": "Leitura de avarias e verificação completa da viatura"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Eletricidade Auto",
+            "description": "Sistemas elétricos, iluminação e baterias"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Serviço de Reboque 24h",
+            "description": "Reboque e assistência em estrada 24 horas"
+          }
+        }
+      ]
+    },
+    "sameAs": [
+      "https://wa.me/258867070812"
+    ]
+  };
+  
   return (
     <div className="font-sans">
+      {/* JSON-LD Structured Data */}
+      <script 
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <header className="sticky top-0 z-30 bg-ink text-ink-foreground">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2">
           <a href="#topo"><img src={logo.url} alt="Auto Dumas, SU, LDA" className="h-12 w-auto md:h-14" /></a>
