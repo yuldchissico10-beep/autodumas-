@@ -424,7 +424,20 @@ function Index() {
           </nav>
         </div>
         <a href={waLink("Olá Auto Dumas!")} target="_blank" rel="noopener" aria-label="Falar no WhatsApp" className="fixed bottom-5 right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-whatsapp text-primary-foreground shadow-xl"><WaIcon className="h-7 w-7" /></a>
-        <p className="border-t border-ink-foreground/10 py-4 text-center text-sm opacity-60">© {new Date().getFullYear()} Auto Dumas, SU, LDA</p>
+        <div className="border-t border-ink-foreground/10">
+          <p className="py-4 text-center text-sm opacity-60">© {new Date().getFullYear()} Auto Dumas, SU, LDA</p>
+          <p className="pb-4 text-center text-sm opacity-60">
+            Construído por{" "}
+            <a 
+              href="https://www.instagram.com/menova.mz?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-secondary hover:text-secondary/80 font-semibold"
+            >
+              menova.mz
+            </a>
+          </p>
+        </div>
       </footer>
     </div>
   );
